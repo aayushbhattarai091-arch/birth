@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Dona</title>
+
+<style>
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: linear-gradient(135deg, #cfe9ff, #e6f4ff);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: "Segoe UI", cursive;
+  overflow-y: auto;
+}
+
+/* Background circles */
+.bg-circle {
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.35);
+  animation: floatBg 10s ease-in-out infinite;
+}
+
+.bg1 { width: 200px; height: 200px; top: 10%; left: 5%; }
+.bg2 { width: 300px; height: 300px; bottom: 15%; right: 8%; }
+.bg3 { width: 140px; height: 140px; top: 65%; left: 18%; }
+
+@keyframes floatBg {
+  0%,100% { transform: translateY(0); }
+  50% { transform: translateY(-25px); }
+}
+
+/* Balloons */
+.balloons {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.balloon {
+  position: absolute;
+  bottom: -150px;
+  width: 60px;
+  height: 80px;
+  border-radius: 50%;
+  animation: fly 12s linear infinite;
+}
+
+.balloon::after {
+  content: "";
+  position: absolute;
+  bottom: -18px;
+  left: 50%;
+  width: 2px;
+  height: 25px;
+  background: rgba(0,0,0,0.3);
+}
+
+.balloon:nth-child(1) {
+  left: 12%;
+  background: #ffb3c6;
+  animation-duration: 11s;
+}
+.balloon:nth-child(2) {
+  left: 30%;
+  background: #ffd6a5;
+  animation-duration: 13s;
+}
+.balloon:nth-child(3) {
+  left: 70%;
+  background: #cdb4db;
+  animation-duration: 12s;
+}
+.balloon:nth-child(4) {
+  left: 88%;
+  background: #bde0fe;
+  animation-duration: 14s;
+}
+
+@keyframes fly {
+  0% { transform: translateY(0); opacity: 1; }
+  100% { transform: translateY(-120vh); opacity: 0; }
+}
+
+/* Paper */
+.paper {
+  position: relative;
+  width: 90%;
+  max-width: 700px;
+  background: linear-gradient(to bottom, #ffffff, #fff9e6);
+  border-radius: 22px;
+  padding: 90px 65px 60px 65px; /* extra bottom padding for button */
+  box-shadow: 0 25px 50px rgba(0,0,0,0.25);
+  z-index: 2;
+}
+
+/* Paper lines */
+.paper::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0px,
+    transparent 34px,
+    rgba(255, 193, 7, 0.35) 35px
+  );
+  border-radius: 22px;
+  pointer-events: none;
+}
+
+/* Decorative corners */
+.corner {
+  position: absolute;
+  width: 40px;
+  height: 40px;
+  z-index: 3;
+}
+
+.corner::before, .corner::after {
+  content: '';
+  position: absolute;
+  border-radius: 50%;
+}
+
+/* Top-left: 3 small stars */
+.top-left::before {
+  width: 10px; height: 10px; background: #ffb347; top: 0; left: 0;
+}
+.top-left::after {
+  width: 12px; height: 12px; background: #ffd700; top: 12px; left: 10px;
+}
+
+/* Top-right: 2 hearts */
+.top-right::before {
+  width: 14px; height: 14px; background: #ff6b81; top: 0; right: 0;
+}
+.top-right::after {
+  width: 12px; height: 12px; background: #ff9aa2; top: 12px; right: 10px;
+}
+
+/* Bottom-left: small flower */
+.bottom-left::before {
+  width: 12px; height: 12px; background: #ffb3c6; top: 0; left: 0;
+  box-shadow: 10px 0 #ffd6a5, 0 10px #ffd6a5, 10px 10px #ffb3c6;
+}
+.bottom-left::after {
+  width: 6px; height: 6px; background: #fff; top: 6px; left: 6px;
+}
+
+/* Bottom-right: small stars */
+.bottom-right::before {
+  width: 10px; height: 10px; background: #cdb4db; top: 0; right: 0;
+}
+.bottom-right::after {
+  width: 12px; height: 12px; background: #bde0fe; top: 12px; right: 10px;
+}
+
+/* Title */
+.title {
+  text-align: center;
+  font-size: 38px;
+  color: #5dade2;
+  margin-bottom: 40px;
+  position: relative;
+  z-index: 3;
+}
+
+/* Content */
+.content {
+  font-size: 19px;
+  line-height: 35px;
+  color: #4a4a4a;
+  position: relative;
+  z-index: 3;
+}
+</style>
+</head>
+
+<body>
+
+<!-- Background circles -->
+<div class="bg-circle bg1"></div>
+<div class="bg-circle bg2"></div>
+<div class="bg-circle bg3"></div>
+
+<!-- Balloons -->
+<div class="balloons">
+  <div class="balloon"></div>
+  <div class="balloon"></div>
+  <div class="balloon"></div>
+  <div class="balloon"></div>
+</div>
+
+<!-- Paper -->
+<div class="paper">
+
+  <div class="corner top-left"></div>
+  <div class="corner top-right"></div>
+  <div class="corner bottom-left"></div>
+  <div class="corner bottom-right"></div>
+
+  <div class="title">Happy Birthday Dona 🎉🥳</div>
+
+  <div class="content">
+    Happyyyy Birthday Dona 🎉🥳<br>
+    Aja ko din bata 16 yrs ko lageu (ma vanda 6 mahina thulo vayera 😅)<br>
+    aasha xa sadhai aile jasari nai khushi vayera basaa face ma jailei smile rakhirakha ramro dekhinxa 😚<br>
+    sadhai physically mentally healthy houu<br>
+    padhai ma ni janni ta xeu kre tara aba bata jhann janni vayera padha tmro afno life ma vayeka sabai dream haru goals haru pugos<br>
+    bela belama dherai overthink garera stress naleuu naramro namana<br>
+    ajha samma ni sabai thik thiyo paxi pani sadhai thik vairakhxa ☺️<br>
+    ma sanga ni dherai narisauu ni ani 😝 ani kailei bolna ni xodni haina ni 😤<br><br>
+
+    yo birthday bata tme jhann better person bandai jauu<br>
+    afno goals haru ko jhann najik puga<br>
+    kailei problem haru na aaos ra kunai kunai aayeko haru lai pani calmly nai handle garera sadhai happyy vayera basaa<br><br>
+
+    once againn<br>
+    Wishing you a veryy happy birthday 🎈🎂🎉☺️<br><br>
+
+    from ,<br>
+    -xuchhoo<br>
+    kaam nalagnee<br>
+    beijettii<br>
+    goruuu<br>
+    kukurrr<br><br>
+
+    your nicestt friend 😊
+  </div>
+</div>
+
+</body>
+</html>
